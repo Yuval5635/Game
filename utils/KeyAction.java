@@ -1,3 +1,5 @@
+package utils;
+
 public class KeyAction {
     private char key;
     private Runnable action;

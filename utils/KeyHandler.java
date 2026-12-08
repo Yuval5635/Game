@@ -1,3 +1,5 @@
+package utils;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
@@ -27,39 +29,40 @@ public class KeyHandler implements KeyListener {
     public void addPressed(KeyAction keyAction) {
         add(keyActionsPressed, keyAction);
     }
-    
+
     public void removePressed(char key) {
         remove(keyActionsPressed, key);
     }
-    
+
     public void addReleased(KeyAction keyAction) {
         add(keyActionsReleased, keyAction);
     }
-    
+
     public void removeReleased(char key) {
         remove(keyActionsReleased, key);
     }
-    
+
     public void addTyped(KeyAction keyAction) {
         add(keyActionsTyped, keyAction);
     }
-    
+
     public void removeTyped(char key) {
         remove(keyActionsTyped, key);
     }
+
     public void addHeld(KeyAction keyAction) {
         add(keyActionsHeld, keyAction);
     }
-    
+
     public void removeHeld(char key) {
         remove(keyActionsHeld, key);
     }
-    
-    private void add(ArrayList<KeyAction> arrayList, KeyAction keyAction){
+
+    private void add(ArrayList<KeyAction> arrayList, KeyAction keyAction) {
         arrayList.add(keyAction);
     }
 
-    private void remove(ArrayList<KeyAction> arrayList, char key){
+    private void remove(ArrayList<KeyAction> arrayList, char key) {
         arrayList.removeIf(k -> key == k.getKey());
     }
 
@@ -67,8 +70,8 @@ public class KeyHandler implements KeyListener {
     public void keyPressed(KeyEvent e) {
         char key = e.getKeyChar();
 
-        for (KeyAction keyAction : keyActionsPressed){
-            if(key == keyAction.getKey())
+        for (KeyAction keyAction : keyActionsPressed) {
+            if (key == keyAction.getKey())
                 keyAction.run();
         }
     }
