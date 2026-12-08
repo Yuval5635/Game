@@ -1,16 +1,23 @@
 package utils;
 
 public class KeyAction {
-    private char key;
+    private int[] keys;
     private Runnable action;
 
-    public KeyAction(char key, Runnable action) {
-        this.key = key;
+    public KeyAction(Runnable action, int... keys) {
+        this.keys = keys;
         this.action = action;
     }
 
-    public char getKey() {
-        return key;
+    public int[] getKeys() {
+        return keys;
+    }
+
+    public boolean isInKeys(int otherKey) {
+        for (int key : keys)
+            if (key == otherKey)
+                return true;
+        return false;
     }
 
     public void run() {

@@ -6,14 +6,14 @@ public class ThreadManager {
 
     private static ThreadManager instance;
 
-    public ThreadManager getInstance() {
+    public static ThreadManager getInstance() {
         if (instance == null)
             instance = new ThreadManager();
         return instance;
     }
 
     private ArrayList<Runnable> tasks;
-    public static final int CPS = 60; // ClicksPerSecond
+    public static final int CPS = 1; // ClicksPerSecond
 
     private ThreadManager() {
         tasks = new ArrayList<Runnable>();

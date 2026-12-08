@@ -30,7 +30,7 @@ public class KeyHandler implements KeyListener {
         add(keyActionsPressed, keyAction);
     }
 
-    public void removePressed(char key) {
+    public void removePressed(int key) {
         remove(keyActionsPressed, key);
     }
 
@@ -38,7 +38,7 @@ public class KeyHandler implements KeyListener {
         add(keyActionsReleased, keyAction);
     }
 
-    public void removeReleased(char key) {
+    public void removeReleased(int key) {
         remove(keyActionsReleased, key);
     }
 
@@ -46,7 +46,7 @@ public class KeyHandler implements KeyListener {
         add(keyActionsTyped, keyAction);
     }
 
-    public void removeTyped(char key) {
+    public void removeTyped(int key) {
         remove(keyActionsTyped, key);
     }
 
@@ -54,7 +54,7 @@ public class KeyHandler implements KeyListener {
         add(keyActionsHeld, keyAction);
     }
 
-    public void removeHeld(char key) {
+    public void removeHeld(int key) {
         remove(keyActionsHeld, key);
     }
 
@@ -62,26 +62,38 @@ public class KeyHandler implements KeyListener {
         arrayList.add(keyAction);
     }
 
-    private void remove(ArrayList<KeyAction> arrayList, char key) {
-        arrayList.removeIf(k -> key == k.getKey());
+    private void remove(ArrayList<KeyAction> arrayList, int key) {
+        arrayList.removeIf(k -> k.isInKeys(key));
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
-        char key = e.getKeyChar();
+        int code = e.getKeyCode();
 
         for (KeyAction keyAction : keyActionsPressed) {
-            if (key == keyAction.getKey())
+            if (keyAction.isInKeys(code))
                 keyAction.run();
         }
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
+        int code = e.getKeyCode();
+
+        for (KeyAction keyAction : keyActionsReleased) {
+            if (keyAction.isInKeys(code))
+                keyAction.run();
+        }
     }
 
     @Override
     public void keyTyped(KeyEvent e) {
+        int code = e.getKeyCode();
+
+        for (KeyAction keyAction : keyActionsTyped) {
+            if (keyAction.isInKeys(code))
+                keyAction.run();
+        }
     }
 
 }
